@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClearBook prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400..800&display=swap" rel="stylesheet">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<style>
+:root{--ink:#1B2232;--mut:#5B6475;--line:#E3E7EE;--bg:#F2F4F7;--navy:#1E3A6D;--navy-t:#E6ECF5;--in:#16803C;--warn:#A15C07;--gold:#C8901E}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:'Noto Sans',system-ui,sans-serif;color:var(--ink);background:#E9ECF1;display:flex;align-items:center;justify-content:center;-webkit-font-smoothing:antialiased}
+body.embed{background:transparent}
+.phone{width:380px;height:820px;border-radius:48px;background:#1D1D1F;padding:10px;box-shadow:0 30px 60px -30px rgba(0,0,0,.35);flex:none;transform-origin:center}
+.screen{position:relative;width:360px;height:800px;border-radius:38px;overflow:hidden;background:#fff}
+.view{position:absolute;inset:0;overflow:hidden}
+.scroll{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.scroll img,.view>img{display:block;width:360px}
+.hot{position:absolute;border-radius:12px;cursor:pointer;background:transparent;border:0;padding:0}
+.hot:focus-visible{outline:2px solid #4A7BD8;outline-offset:2px}
+.hints .hot{background:rgba(74,123,216,.12);box-shadow:inset 0 0 0 2px rgba(74,123,216,.55)}
+.navov{position:absolute;left:0;right:0;bottom:0;height:98px;background-repeat:no-repeat;background-size:360px auto;background-position:0 100%}
+.toast{position:absolute;left:50%;bottom:120px;transform:translate(-50%,10px);background:#1B2232;color:#fff;font-size:14px;font-weight:600;padding:10px 16px;border-radius:12px;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap;z-index:20}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* coded screens */
+.app{position:absolute;inset:0;background:var(--bg);display:flex;flex-direction:column}
+.sb{height:52px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-size:14px;font-weight:600;background:#fff}
+.sb i{display:inline-flex;gap:4px;align-items:center}
+.hd{height:60px;flex:none;display:flex;align-items:center;gap:10px;padding:0 24px 0 12px;background:#fff}
+.back{width:44px;height:44px;border:0;background:none;border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.hd h1{margin:0;font-size:20px;line-height:1.1;font-weight:700}
+.hd p{margin:2px 0 0;font-size:13px;color:var(--mut)}
+.listen{margin-left:auto;display:inline-flex;gap:6px;align-items:center;height:36px;padding:0 12px;border-radius:18px;border:0;background:none;color:var(--navy);font:600 14px 'Noto Sans',system-ui,sans-serif;cursor:pointer}
+.body{flex:1;overflow-y:auto;padding:12px 12px 24px;scrollbar-width:none}
+.body::-webkit-scrollbar{display:none}
+.card{background:#fff;border-radius:16px;padding:16px 12px;margin-bottom:12px}
+.q{font-size:26px;line-height:1.2;font-weight:700;margin:0}
+.sub{font-size:14px;color:var(--mut);margin:6px 0 0}
+.amt{display:flex;align-items:center;gap:8px;margin-top:14px;border-bottom:2px solid var(--navy);padding-bottom:6px}
+.amt span{font-size:40px;font-weight:700;color:var(--navy)}
+.amt input{flex:1;min-width:0;border:0;outline:0;font:700 40px 'Noto Sans',system-ui,sans-serif;color:var(--navy);background:none;padding:0}
+.amt input::placeholder{color:#B8C2D3}
+.speak{display:inline-flex;gap:6px;align-items:center;height:40px;padding:0 14px;border-radius:20px;border:0;background:var(--navy-t);color:var(--navy);font:600 14px 'Noto Sans',system-ui,sans-serif;cursor:pointer;flex:none}
+.speak.rec{background:#FDE8E8;color:#B42318}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px;padding:6px 0}
+.row b{font-weight:700}
+.big{font-size:26px;font-weight:700;color:var(--navy)}
+.delta{font-size:13px;font-weight:500;margin-top:2px}
+.hr{height:1px;background:var(--line);margin:10px 0}
+.t{font-size:17px;font-weight:700;margin:0 0 6px}
+.mut{color:var(--mut)}
+.link{border:0;background:none;padding:6px 0;color:var(--navy);font:500 14px 'Noto Sans',system-ui,sans-serif;cursor:pointer;text-align:left}
+.x{border:0;background:none;color:var(--mut);cursor:pointer;font-size:16px;padding:0 4px}
+.addf{display:flex;gap:8px;margin-top:8px}
+.addf input{min-width:0;height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:500 14px 'Noto Sans',system-ui,sans-serif}
+.addf input:first-child{flex:1}.addf input:nth-child(2){width:84px}
+.addf button{height:40px;border:0;border-radius:10px;background:var(--navy);color:#fff;font:600 14px 'Noto Sans',system-ui,sans-serif;padding:0 12px;cursor:pointer}
+.warn{font-size:13px;color:var(--warn);margin-top:6px}
+.dots{display:flex;gap:6px;margin:8px 0}
+.dots span{width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.dots span.off{background:none;box-shadow:inset 0 0 0 1.5px #C3CBD8}
+.act{flex:none;background:#fff;border-top:1px solid var(--line);padding:16px 24px 34px}
+.btn{width:100%;height:52px;border:0;border-radius:12px;background:var(--navy);color:#fff;font:600 15px 'Noto Sans',system-ui,sans-serif;cursor:pointer;display:flex;gap:8px;align-items:center;justify-content:center}
+.btn:disabled{background:#C9D2E0;cursor:not-allowed}
+.ghost{width:100%;height:44px;border:0;background:none;color:var(--navy);font:600 15px 'Noto Sans',system-ui,sans-serif;cursor:pointer;margin-top:4px}
+.rcpt-top{display:flex;justify-content:space-between;font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--mut)}
+.stamp{display:inline-flex;flex-direction:column;align-items:center;border:3px solid var(--navy);color:var(--navy);border-radius:10px;padding:4px 12px;transform:rotate(-6deg);margin:18px auto 6px}
+.stamp b{font-size:20px;letter-spacing:.06em;line-height:1.1}.stamp small{font-size:12px;font-weight:600}
+.drop{animation:drop .34s cubic-bezier(.2,.9,.3,1) both}
+@keyframes drop{from{transform:rotate(4deg) scale(1.9);opacity:.1}}
+@media (prefers-reduced-motion:reduce){.drop{animation:none}.toast{transition:none}}
+.center{text-align:center}
+.dash{border-top:1.5px dashed var(--line);margin:14px 0}
+/* standalone page chrome */
+.wrap{display:flex;gap:48px;align-items:center;padding:32px}
+.side{width:320px}
+.side h2{margin:0;font-size:28px}
+.side p{color:var(--mut);font-size:15px;line-height:1.5}
+.side label{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut);margin-top:8px;cursor:pointer}
+body.embed .side{display:none}
+body.embed .wrap{padding:0}
+@media (max-width:760px){.side{display:none}.wrap{padding:8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="side">
+    <h2>ClearBook prototype</h2>
+    <p>Tap the app as Ramesh would. Close the day is live: type the cash in the drawer, add any cash paid out, then stamp the day.</p>
+    <label><input type="checkbox" id="hintBox"> Show tap targets</label>
+  </div>
+  <div class="phone" id="phone"><div class="screen" id="screen" aria-live="polite"></div></div>
+</div>
+<script>
+(function () {
+  var IMG = '../../assets/img/';
+  var TABS = [{x: 4, y: 702, w: 118, h: 74, to: 'today'}, {x: 122, y: 702, w: 118, h: 74, to: 'passbook'}, {x: 240, y: 702, w: 116, h: 74, to: 'shop'}];
+  var S = {
+    lang: {img: '1a', label: 'Choose a language', hot: [{x: 24, y: 664, w: 312, h: 52, to: 'number', a: 'Continue in Hindi'}]},
+    number: {img: '1b', label: 'Find his banks', hot: [{x: 12, y: 54, w: 44, h: 44, to: 'lang', a: 'Back'}, {x: 24, y: 660, w: 312, h: 52, to: 'banks', a: 'Find my bank accounts'}, {x: 24, y: 722, w: 312, h: 48, to: 'close', a: 'Start with cash instead'}]},
+    banks: {img: '1c', label: 'Pick the accounts', hot: [{x: 12, y: 54, w: 44, h: 44, to: 'number', a: 'Back'}, {x: 24, y: 660, w: 312, h: 52, to: 'today', a: 'Add 3 accounts', toast: '3 banks added'}, {x: 24, y: 722, w: 312, h: 48, to: 'close', a: 'Start with cash instead'}]},
+    today: {img: '2a', label: 'Today', hot: TABS.concat([{x: 24, y: 524, w: 168, h: 46, toast: 'Reminder set for 2 pm', a: 'Remind me at 2 pm'}, {x: 252, y: 64, w: 90, h: 36, to: 'todayHi', a: 'Switch to Hindi'}])},
+    todayHi: {img: '2b', label: 'Today, in Hindi', hot: TABS.concat([{x: 24, y: 524, w: 192, h: 46, toast: 'दोपहर 2 बजे याद दिलाएँगे', a: 'Remind me at 2 pm'}, {x: 252, y: 64, w: 90, h: 36, to: 'today', a: 'Switch to English'}])},
+    passbook: {img: '3a', label: 'Passbook', hot: TABS.concat([{x: 12, y: 390, w: 336, h: 300, to: 'nameit', a: 'Open a payment'}])},
+    nameit: {img: '3b', label: 'Name a payment', hot: [{x: 0, y: 52, w: 360, h: 40, to: 'passbook', a: 'Close'}, {x: 24, y: 706, w: 312, h: 52, to: 'passbook', toast: 'Saved as bank charge. Next time too.', a: 'Save as bank charge'}]},
+    shop: {img: '4ab', label: 'My shop', tall: 1784, hot: [{x: 24, y: 980, w: 312, h: 46, toast: 'November page sent to your CA', a: 'Send November page to my CA'}]},
+    close: {live: 'close', label: 'Close the day'},
+    closed: {live: 'closed', label: 'The closed page'},
+    alert: {img: '6a', label: 'Big payment alert', hot: [{x: 24, y: 498, w: 152, h: 48, toast: 'Thanks. Marked as yours.', a: 'Yes, it was me'}, {x: 184, y: 498, w: 140, h: 48, toast: 'Calling free help…', a: 'No, call for free'}, {x: 24, y: 290, w: 312, h: 70, to: 'passbook', a: 'Open the payment'}]},
+    chat: {img: '6b', label: 'WhatsApp notes', hot: [{x: 28, y: 384, w: 136, h: 32, to: 'today', a: 'Open ClearBook'}, {x: 36, y: 590, w: 130, h: 32, to: 'close', a: 'Close the day'}]}
+  };
+  var ORDER = ['lang', 'number', 'banks', 'today', 'todayHi', 'passbook', 'nameit', 'shop', 'close', 'closed', 'alert', 'chat'];
+  var screen = document.getElementById('screen');
+  var params = new URLSearchParams(location.search);
+  if (params.get('embed')) document.body.classList.add('embed');
+  var st = {cash: '2100', start: 500, paid: [['Buns, Ravi Bakery', 780]], banks: 5060, usual: 7100, adding: false, streak: 5};
+  var cur = null;
+  var fmt = function (n) { return '₹' + Math.round(n).toLocaleString('en-IN'); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); };
+  function toast(msg) {
+    var t = screen.querySelector('.toast'); if (!t) return;
+    t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove('on'); }, 1800);
+  }
+  function hotHTML(list) {
+    return list.map(function (h, i) { return '<button class="hot" data-i="' + i + '" aria-label="' + esc(h.a || h.to) + '" style="left:' + h.x + 'px;top:' + h.y + 'px;width:' + h.w + 'px;height:' + h.h + 'px"></button>'; }).join('');
+  }
+  function bindHot(root, list) {
+    root.querySelectorAll('.hot').forEach(function (b) {
+      b.addEventListener('click', function () { var h = list[+b.dataset.i]; if (h.toast) setTimeout(function () { toast(h.toast); }, h.to ? 60 : 0); if (h.to) go(h.to, h.toast); });
+    });
+  }
+  function sums() {
+    var cash = parseInt(st.cash || '0', 10) || 0;
+    var paid = st.paid.reduce(function (a, p) { return a + p[1]; }, 0);
+    var sales = Math.max(0, cash - st.start + paid);
+    return {cash: cash, paid: paid, sales: sales, total: st.banks + sales, short: cash > 0 && cash - st.start + paid < 0};
+  }
+  var SB = function (t) { return '<div class="sb"><span>' + t + '</span><i><svg width="18" height="12" viewBox="0 0 18 12"><path d="M1 11h2M5 11V8M9 11V5M13 11V2" stroke="#1B2232" stroke-width="2" stroke-linecap="round"/></svg><svg width="22" height="12" viewBox="0 0 22 12"><rect x=".5" y=".5" width="18" height="11" rx="3" fill="none" stroke="#1B2232"/><rect x="2" y="2" width="15" height="8" rx="2" fill="#1B2232"/></svg></i></div>'; };
+  var BACK = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B2232" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
+  var SPK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>';
+  var MIC = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+  function renderClose() {
+    var s = sums();
+    var d = s.total - st.usual;
+    var paidRows = st.paid.map(function (p, i) { return '<div class="row"><span>Paid in cash: ' + esc(p[0]) + ' <button class="x" data-del="' + i + '" aria-label="Remove ' + esc(p[0]) + '">×</button></span><b>+ ' + fmt(p[1]) + '</b></div>'; }).join('');
+    var dots = ''; for (var i = 0; i < 7; i++) dots += '<span class="' + (i < st.streak ? '' : 'off') + '"></span>';
+    return '<div class="app">' + SB('9:45') +
+      '<div class="hd"><button class="back" data-go="today" aria-label="Back">' + BACK + '</button><div><h1>Close the day</h1><p>Friday, 18 Dec · 9:45 pm</p></div><button class="listen" data-listen>' + SPK + 'Listen</button></div>' +
+      '<div class="body">' +
+        '<div class="card"><p class="q">How much cash is in your drawer?</p><p class="sub">Type the amount or say it aloud.</p>' +
+          '<div class="amt"><span>₹</span><input id="cashIn" inputmode="numeric" autocomplete="off" aria-label="Cash in the drawer, in rupees" placeholder="0" value="' + esc(st.cash) + '"><button class="speak" data-speak>' + MIC + 'Speak</button></div></div>' +
+        '<div class="card"><div class="row" style="padding:0"><span class="t" style="margin:0">Total money in today</span><span class="big" data-total>' + fmt(s.total) + '</span></div>' +
+          '<div class="delta" data-delta style="color:' + (d >= 0 ? 'var(--in)' : 'var(--warn)') + '">' + fmt(Math.abs(d)) + (d >= 0 ? ' above' : ' below') + ' your usual Friday</div><div class="hr"></div>' +
+          '<div class="row"><span>✓ Banks counted<br><small class="mut">SBI, Canara and Union · 9:44 pm</small></span><b>' + fmt(st.banks) + '</b></div><div class="hr"></div>' +
+          '<div class="row"><span>Cash sales</span><b data-sales>' + fmt(s.sales) + '</b></div></div>' +
+        '<div class="card"><p class="t">How cash sales are worked out</p>' +
+          '<div class="row"><span>Cash in the drawer</span><b data-cash>' + fmt(s.cash) + '</b></div>' +
+          '<div class="row"><span>Starting change</span><b>− ' + fmt(st.start) + '</b></div>' + paidRows +
+          '<div class="hr"></div><div class="row"><b>Cash sales today</b><b data-sales2>' + fmt(s.sales) + '</b></div>' +
+          (s.short ? '<div class="warn">That’s less than your starting change. Check the drawer again.</div>' : '') +
+          (st.adding ? '<form class="addf" data-addf><input name="who" placeholder="Who, e.g. Milkman" aria-label="Who you paid" required><input name="amt" inputmode="numeric" placeholder="₹" aria-label="Amount paid in cash" required><button>Add</button></form>'
+                     : '<button class="link" data-add>Paid someone else in cash? Add it here.</button>') + '</div>' +
+        '<div class="card"><p class="t">' + st.streak + ' closed days in a row</p><div class="dots">' + dots + '</div><p class="sub" style="margin:0">' + (7 - st.streak) + ' more in a row for ₹200.</p></div>' +
+      '</div><div class="act"><button class="btn" data-stamp ' + (s.cash > 0 ? '' : 'disabled') + '>Stamp and close the day</button></div><div class="toast"></div></div>';
+  }
+  function renderClosed() {
+    var s = sums(); var d = s.total - st.usual;
+    var paid = st.paid.map(function (p) { return 'plus ' + fmt(p[1]) + ' paid for ' + esc(p[0].split(',')[0].toLowerCase()); }).join(', ');
+    return '<div class="app">' + SB('9:46') +
+      '<div class="hd"><button class="back" data-go="today" aria-label="Back">' + BACK + '</button><div><h1>Your closed page</h1><p>Friday, 18 Dec · 9:46 pm</p></div><button class="listen" data-listen>' + SPK + 'Listen</button></div>' +
+      '<div class="body"><div class="card"><div class="rcpt-top"><span>DAILY PASSBOOK</span><span>FRI · 18 DEC</span></div>' +
+        '<div class="center"><div class="stamp drop"><b>CLOSED</b><small>18 DEC</small></div><div class="mut" style="font-size:15px;margin-top:8px">Total money in today</div>' +
+        '<div style="font-size:44px;font-weight:700;color:var(--navy);letter-spacing:-.02em">' + fmt(s.total) + '</div>' +
+        '<div class="delta" style="color:' + (d >= 0 ? 'var(--in)' : 'var(--warn)') + '">' + fmt(Math.abs(d)) + (d >= 0 ? ' above' : ' below') + ' your usual Friday</div></div>' +
+        '<div class="dash"></div><div class="row"><span>Bank payments</span><b>' + fmt(st.banks) + '</b></div><div class="row"><span>Cash sales</span><b>' + fmt(s.sales) + '</b></div>' +
+        '<p class="sub">' + fmt(s.cash) + ' in the drawer, less ' + fmt(st.start) + ' in change' + (paid ? ', ' + paid : '') + '.</p></div>' +
+        '<div class="card"><p class="t">' + (st.streak + 1) + ' closed days in a row</p><p class="sub" style="margin:0">' + (st.streak + 1 >= 7 ? 'You’ve earned ₹200.' : (6 - st.streak) + ' more for ₹200.') + '</p></div>' +
+      '</div><div class="act"><button class="btn" data-share>Share on WhatsApp</button><button class="ghost" data-go="close">Undo closing</button></div><div class="toast"></div></div>';
+  }
+  function bindLive(v) {
+    v.querySelectorAll('[data-go]').forEach(function (b) { b.onclick = function () { go(b.dataset.go); }; });
+    v.querySelectorAll('[data-listen]').forEach(function (b) { b.onclick = function () { toast('Reading this page aloud…'); }; });
+    var share = v.querySelector('[data-share]'); if (share) share.onclick = function () { toast('Opening WhatsApp…'); };
+    var inp = v.querySelector('#cashIn');
+    if (inp) inp.addEventListener('input', function () {
+      st.cash = inp.value.replace(/\D/g, '').slice(0, 7); inp.value = st.cash;
+      var s = sums(), d = s.total - st.usual;
+      v.querySelector('[data-total]').textContent = fmt(s.total);
+      var de = v.querySelector('[data-delta]'); de.textContent = fmt(Math.abs(d)) + (d >= 0 ? ' above' : ' below') + ' your usual Friday'; de.style.color = d >= 0 ? 'var(--in)' : 'var(--warn)';
+      v.querySelector('[data-sales]').textContent = fmt(s.sales); v.querySelector('[data-sales2]').textContent = fmt(s.sales); v.querySelector('[data-cash]').textContent = fmt(s.cash);
+      var w = v.querySelector('.warn'); if (!!w !== s.short) { var pos = inp.selectionStart; draw(); var ni = screen.querySelector('#cashIn'); ni.focus(); ni.setSelectionRange(pos, pos); return; }
+      v.querySelector('[data-stamp]').disabled = !(s.cash > 0);
+    });
+    var sp = v.querySelector('[data-speak]');
+    if (sp) sp.onclick = function () {
+      sp.classList.add('rec'); sp.lastChild.textContent = 'Listening'; toast('Say the amount, e.g. “ikkees sau”');
+      setTimeout(function () { st.cash = '2100'; draw(); toast('Heard ₹2,100'); }, 1400);
+    };
+    var add = v.querySelector('[data-add]'); if (add) add.onclick = function () { st.adding = true; draw(); var f = screen.querySelector('[data-addf] input'); if (f) f.focus(); };
+    var f = v.querySelector('[data-addf]');
+    if (f) f.onsubmit = function (e) { e.preventDefault(); var who = f.who.value.trim(), a = parseInt(f.amt.value.replace(/\D/g, ''), 10); if (!who || !a) return; st.paid.push([who, a]); st.adding = false; draw(); toast('Added ' + fmt(a) + ' paid to ' + who); };
+    v.querySelectorAll('[data-del]').forEach(function (b) { b.onclick = function () { st.paid.splice(+b.dataset.del, 1); draw(); }; });
+    var stamp = v.querySelector('[data-stamp]');
+    if (stamp) stamp.onclick = function () { if (navigator.vibrate) navigator.vibrate(20); go('closed'); };
+  }
+  function draw() {
+    var s = S[cur], html;
+    if (s.live) html = s.live === 'close' ? renderClose() : renderClosed();
+    else if (s.tall) {
+      html = '<div class="scroll"><img src="' + IMG + s.img + '.png" alt="' + esc(s.label) + ' screen" width="360" height="' + s.tall + '"><div style="position:absolute;left:0;top:0;width:360px;height:' + s.tall + 'px">' + hotHTML(s.hot) + '</div></div>' +
+             '<div class="navov" style="background-image:url(' + IMG + s.img + '.png)">' + hotHTML(TABS.map(function (t) { return {x: t.x, y: 0, w: t.w, h: 74, to: t.to, a: t.to}; })) + '</div><div class="toast"></div>';
+    } else html = '<img src="' + IMG + s.img + '.png" alt="' + esc(s.label) + ' screen" width="360" height="800">' + hotHTML(s.hot) + '<div class="toast"></div>';
+    screen.innerHTML = '<div class="view">' + html + '</div>';
+    var v = screen.firstChild;
+    if (s.live) bindLive(v);
+    else if (s.tall) {
+      bindHot(v.querySelector('.scroll'), s.hot);
+      bindHot(v.querySelector('.navov'), TABS.map(function (t) { return {to: t.to}; }));
+    } else bindHot(v, s.hot);
+  }
+  function go(key, keepToast) {
+    if (!S[key]) return;
+    if (key === 'close' && cur === 'closed') st.adding = false;
+    cur = key; draw();
+    try { parent.postMessage({clearbook: key, index: ORDER.indexOf(key)}, '*'); } catch (e) {}
+    if (!params.get('embed')) history.replaceState(null, '', '?s=' + key);
+  }
+  window.addEventListener('message', function (e) { if (e.data && e.data.clearbookGo) go(e.data.clearbookGo); });
+  var hb = document.getElementById('hintBox');
+  if (hb) hb.onchange = function () { document.body.classList.toggle('hints', hb.checked); };
+  if (params.get('hints')) document.body.classList.add('hints');
+  function fit() {
+    var ph = document.getElementById('phone');
+    var avail = Math.min(window.innerHeight - (document.body.classList.contains('embed') ? 0 : 32), (window.innerWidth - (document.body.classList.contains('embed') ? 0 : 16)) * 820 / 380);
+    var k = Math.min(1, avail / 820);
+    ph.style.transform = k < 1 ? 'scale(' + k + ')' : '';
+    ph.style.margin = k < 1 ? ((820 * k - 820) / 2) + 'px ' + ((380 * k - 380) / 2) + 'px' : '';
+  }
+  window.addEventListener('resize', fit); fit();
+  go(S[params.get('s')] ? params.get('s') : 'lang');
+})();
+</script>
+</body>
+</html>
