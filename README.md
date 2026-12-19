@@ -1,4 +1,4 @@
-# Passbook case study website
+# ClearBook case study website
 
 A plain static site: no build step, no framework.
 
