@@ -172,7 +172,7 @@ body.embed .wrap{padding:0}
   }
   function bindHot(root, list) {
     root.querySelectorAll('.hot').forEach(function (b) {
-      b.addEventListener('click', function () { var h = list[+b.dataset.i]; if (h.story !== undefined) { h.story === 'all' ? openAll() : openStory(h.story); return; } if (h.toast) setTimeout(function () { toast(h.toast); }, h.to ? 60 : 0); if (h.to) go(h.to, h.toast); });
+      b.addEventListener('click', function () { var h = list[+b.dataset.i]; if (h.story !== undefined) { if (h.story === 'all') { var f = 0; while (seen[f] && f < NEWS.length - 1) f++; openStory(f); } else openStory(h.story); return; } if (h.toast) setTimeout(function () { toast(h.toast); }, h.to ? 60 : 0); if (h.to) go(h.to, h.toast); });
     });
   }
   function sums() {
