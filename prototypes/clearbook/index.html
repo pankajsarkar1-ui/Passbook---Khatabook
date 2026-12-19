@@ -76,6 +76,44 @@ body.embed{background:transparent}
 @media (prefers-reduced-motion:reduce){.drop{animation:none}.toast{transition:none}}
 .center{text-align:center}
 .dash{border-top:1.5px dashed var(--line);margin:14px 0}
+
+/* shop news: stories */
+.sv{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;color:var(--ink);animation:svin .22s ease-out both}
+@keyframes svin{from{opacity:0;transform:scale(.96)}}
+.sv-bars{display:flex;gap:4px;padding:58px 14px 0}
+.sv-bars i{flex:1;height:3px;border-radius:2px;background:rgba(27,34,50,.16);overflow:hidden}
+.sv-bars i b{display:block;height:100%;width:0;background:var(--ink)}
+.sv-bars i.done b{width:100%}
+.sv-bars i.now b{animation:fill 5s linear forwards}
+@keyframes fill{to{width:100%}}
+.sv-top{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.sv-top .av{width:32px;height:32px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center}
+.sv-top b{font-size:14px}.sv-top small{font-size:12px;color:var(--mut);display:block}
+.sv-x{margin-left:auto;width:40px;height:40px;border:0;background:rgba(255,255,255,.6);border-radius:50%;font-size:20px;cursor:pointer}
+.sv-body{flex:1;padding:24px 24px 0;display:flex;flex-direction:column}
+.sv-k{font-size:14px;font-weight:700;color:var(--mut)}
+.sv-h{font-size:30px;line-height:1.18;font-weight:700;margin:8px 0 0;letter-spacing:-.01em}
+.sv-vis{margin-top:28px}
+.sv-note{font-size:16px;line-height:1.45;color:#3B4252;margin-top:22px}
+.sv-src{font-size:12px;color:var(--mut);margin-top:auto;padding-bottom:12px}
+.sv-cta{margin:0 24px 40px;height:52px;border:0;border-radius:12px;background:var(--navy);color:#fff;font:600 15px 'Noto Sans',system-ui,sans-serif;cursor:pointer;position:relative;z-index:2}
+.sv-tap{position:absolute;top:120px;bottom:110px;width:40%;border:0;background:transparent;cursor:pointer;z-index:1}
+.sv-tap.l{left:0}.sv-tap.r{right:0;width:60%}
+.vbar{display:flex;align-items:center;gap:10px;margin:10px 0;font-size:15px}
+.vbar span{width:72px;color:var(--mut)}
+.vbar i{height:28px;border-radius:7px;display:block}
+.vbar b{font-size:15px}
+.hrs{display:flex;gap:3px;align-items:flex-end;height:90px}
+.hrs i{flex:1;border-radius:3px 3px 0 0;background:#C9D2E0}
+.hrs i.hi{background:var(--navy)}
+.reg{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(0,0,0,.07);font-size:16px}
+.sl{position:absolute;inset:0;z-index:25;background:var(--bg);display:flex;flex-direction:column;animation:svin .22s ease-out both}
+.sl-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px;overflow-y:auto}
+.sl-grid button{border:0;border-radius:16px;min-height:150px;padding:14px;text-align:left;cursor:pointer;display:flex;flex-direction:column;font-family:'Noto Sans',system-ui,sans-serif;color:var(--ink)}
+.sl-grid button small{font-size:12px;font-weight:700;color:var(--mut)}
+.sl-grid button span{font-size:16px;font-weight:700;line-height:1.25;margin-top:6px}
+.sl-grid button em{font-style:normal;font-size:12px;color:var(--mut);margin-top:auto}
+.sl-grid button.seen{opacity:.75}
 /* standalone page chrome */
 .wrap{display:flex;gap:48px;align-items:center;padding:32px}
 .side{width:320px}
@@ -108,7 +146,10 @@ body.embed .wrap{padding:0}
     todayHi: {img: '2b', label: 'Today, in Hindi', hot: TABS.concat([{x: 24, y: 524, w: 192, h: 46, toast: 'दोपहर 2 बजे याद दिलाएँगे', a: 'Remind me at 2 pm'}, {x: 252, y: 64, w: 90, h: 36, to: 'today', a: 'Switch to English'}])},
     passbook: {img: '3a', label: 'Passbook', hot: TABS.concat([{x: 12, y: 390, w: 336, h: 300, to: 'nameit', a: 'Open a payment'}])},
     nameit: {img: '3b', label: 'Name a payment', hot: [{x: 0, y: 52, w: 360, h: 40, to: 'passbook', a: 'Close'}, {x: 24, y: 706, w: 312, h: 52, to: 'passbook', toast: 'Saved as bank charge. Next time too.', a: 'Save as bank charge'}]},
-    shop: {img: '4ab', label: 'My shop', tall: 1784, hot: [{x: 24, y: 980, w: 312, h: 46, toast: 'November page sent to your CA', a: 'Send November page to my CA'}]},
+    shop: {img: '4ab', label: 'My shop', tall: 1964, hot: [{x: 24, y: 1160, w: 312, h: 46, toast: 'November page sent to your CA', a: 'Send November page to my CA'},
+      {x: 232, y: 624, w: 106, h: 34, story: 'all', a: 'Show all shop news'}, {x: 22, y: 664, w: 60, h: 80, story: 0, a: 'Story: milk rate'}, {x: 86, y: 664, w: 60, h: 80, story: 1, a: 'Story: rain'},
+      {x: 150, y: 664, w: 60, h: 80, story: 2, a: 'Story: best day'}, {x: 214, y: 664, w: 60, h: 80, story: 3, a: 'Story: regulars'}, {x: 278, y: 664, w: 60, h: 80, story: 4, a: 'Story: rush hours'},
+      {x: 12, y: 786, w: 336, h: 130, story: 0, a: 'Milk costs rose faster than sales'}]},
     close: {live: 'close', label: 'Close the day'},
     closed: {live: 'closed', label: 'The closed page'},
     alert: {img: '6a', label: 'Big payment alert', hot: [{x: 24, y: 498, w: 152, h: 48, toast: 'Thanks. Marked as yours.', a: 'Yes, it was me'}, {x: 184, y: 498, w: 140, h: 48, toast: 'Calling free help…', a: 'No, call for free'}, {x: 24, y: 290, w: 312, h: 70, to: 'passbook', a: 'Open the payment'}]},
@@ -131,7 +172,7 @@ body.embed .wrap{padding:0}
   }
   function bindHot(root, list) {
     root.querySelectorAll('.hot').forEach(function (b) {
-      b.addEventListener('click', function () { var h = list[+b.dataset.i]; if (h.toast) setTimeout(function () { toast(h.toast); }, h.to ? 60 : 0); if (h.to) go(h.to, h.toast); });
+      b.addEventListener('click', function () { var h = list[+b.dataset.i]; if (h.story !== undefined) { h.story === 'all' ? openAll() : openStory(h.story); return; } if (h.toast) setTimeout(function () { toast(h.toast); }, h.to ? 60 : 0); if (h.to) go(h.to, h.toast); });
     });
   }
   function sums() {
@@ -207,6 +248,47 @@ body.embed .wrap{padding:0}
     v.querySelectorAll('[data-del]').forEach(function (b) { b.onclick = function () { st.paid.splice(+b.dataset.del, 1); draw(); }; });
     var stamp = v.querySelector('[data-stamp]');
     if (stamp) stamp.onclick = function () { if (navigator.vibrate) navigator.vibrate(20); go('closed'); };
+  }
+
+  // ---- shop news, read like stories ----
+  var NEWS = [
+    {k: 'Milk rate', bg: '#FBF3E4', h: 'Milk costs rose faster than sales.', vis: function () { return vb('Milk', '+40%', 220, '#C8901E') + vb('Sales', '+8%', 44, '#16803C'); }, note: 'The milk rate may have gone up this month. Check the last few Lakshmi Milk payments.', cta: 'See milk payments', go: 'passbook', when: 'Today'},
+    {k: 'Weather', bg: '#E6EEF8', h: 'Rain is expected tomorrow.', vis: function () { return '<div style="font-size:56px;font-weight:700;color:var(--navy);letter-spacing:-.02em">+20%</div><div class="mut" style="font-size:15px">sales on rainy days, over the last 3 months</div>'; }, note: 'Keep extra milk and buns ready before 7 am.', cta: 'Remind me at 6 am', toast: 'Reminder set for 6 am', when: 'Today'},
+    {k: 'Best day', bg: '#FFF4D6', h: 'Your best Friday ever.', vis: function () { return '<div style="font-size:56px;font-weight:700;letter-spacing:-.02em">₹7,950</div><div style="font-size:15px;color:var(--in);font-weight:600">₹850 more than a usual Friday</div>'; }, note: 'The morning rush brought most of it, between 7 and 9 am.', cta: 'Share with family', toast: 'Opening WhatsApp…', when: 'Yesterday'},
+    {k: 'Regulars', bg: '#EAF5EE', h: 'Who kept coming back this month.', vis: function () { return [['Suresh', '26 times'], ['Mohan', '19 times'], ['Anil', '14 times'], ['Ravi', 'not seen in 6 days']].map(function (r, i) { return '<div class="reg"><span>' + r[0] + '</span><b style="color:' + (i === 3 ? 'var(--warn)' : 'var(--ink)') + '">' + r[1] + '</b></div>'; }).join(''); }, note: 'Names come from his UPI payments. No one types them in.', cta: 'See their payments', go: 'passbook', when: 'This month'},
+    {k: 'Rush hours', bg: '#EEF1F7', h: '7 to 9 am brings 38% of your sales.', vis: function () { var hs = [30, 70, 95, 88, 40, 30, 28, 36, 42, 30, 34, 52, 66, 48, 26], o = '<div class="hrs">'; hs.forEach(function (v, i) { o += '<i class="' + (i >= 1 && i <= 3 ? 'hi' : '') + '" style="height:' + v + '%"></i>'; }); return o + '</div><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:6px"><span>6 am</span><span>12</span><span>8 pm</span></div>'; }, note: 'Plan the milk and a helper around these two hours.', cta: 'Got it', when: 'Last 4 weeks'},
+    {k: 'Price change', bg: '#F3EEF8', h: 'Since tea went to ₹12…', vis: function () { return vb('₹10 tea', '₹5,900', 150, '#C9D2E0') + vb('₹12 tea', '₹6,800', 174, '#1E3A6D'); }, note: '4% fewer glasses a day, but 15% more money. The price change worked.', cta: 'See the weeks', go: 'shop', when: 'Last 2 weeks'},
+    {k: 'Coming up', bg: '#FDEEE7', h: 'Sankranti is on 14 January.', vis: function () { return '<div style="font-size:56px;font-weight:700;color:#B4451F;letter-spacing:-.02em">+30%</div><div class="mut" style="font-size:15px">sales that week last year</div>'; }, note: 'Stock up on milk, sugar and biscuits the week before.', cta: 'Remind me on 10 January', toast: 'Reminder set for 10 January', when: 'In 4 weeks'}
+  ];
+  var seen = {};
+  function vb(l, v, w, c) { return '<div class="vbar"><span>' + l + '</span><i style="width:' + w + 'px;background:' + c + '"></i><b>' + v + '</b></div>'; }
+  var svTimer = null;
+  function closeStories() { clearTimeout(svTimer); var o = screen.querySelector('.sv'); if (o) o.remove(); }
+  function openStory(i) {
+    closeStories(); if (i < 0) i = 0; if (i >= NEWS.length) return;
+    var n = NEWS[i]; seen[i] = true;
+    var bars = NEWS.map(function (_, j) { return '<i class="' + (j < i ? 'done' : j === i ? 'now' : '') + '"><b></b></i>'; }).join('');
+    var el = document.createElement('div'); el.className = 'sv'; el.style.background = n.bg;
+    el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Shop news: ' + n.h);
+    el.innerHTML = '<div class="sv-bars">' + bars + '</div><div class="sv-top"><span class="av"><svg width="18" height="18" viewBox="0 0 48 48"><path d="M9 15c4.8-2.4 9.6-2.4 14 .5v19.8c-4.4-2.9-9.2-2.9-14-.5zM25 15.5c4.4-2.9 9.2-2.9 14-.5v19.8c-4.8-2.4-9.6-2.4-14 .5z" fill="#fff"/></svg></span><div><b>Shop news</b><small>' + n.when + '</small></div><button class="sv-x" aria-label="Close">×</button></div>' +
+      '<div class="sv-body"><div class="sv-k">' + n.k + '</div><p class="sv-h">' + n.h + '</p><div class="sv-vis">' + n.vis() + '</div><div class="sv-note">' + n.note + '</div><div class="sv-src">From your own payments. Nothing is sold to you.</div></div>' +
+      '<button class="sv-tap l" aria-label="Previous story"></button><button class="sv-tap r" aria-label="Next story"></button><button class="sv-cta">' + n.cta + '</button>';
+    screen.firstChild.appendChild(el);
+    el.querySelector('.sv-x').onclick = closeStories;
+    el.querySelector('.sv-tap.l').onclick = function () { openStory(i - 1); };
+    el.querySelector('.sv-tap.r').onclick = function () { i + 1 < NEWS.length ? openStory(i + 1) : closeStories(); };
+    el.querySelector('.sv-cta').onclick = function () { closeStories(); if (n.go) go(n.go); if (n.toast) toast(n.toast); };
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce) svTimer = setTimeout(function () { i + 1 < NEWS.length ? openStory(i + 1) : closeStories(); }, 5000);
+  }
+  function openAll() {
+    closeStories();
+    var el = document.createElement('div'); el.className = 'sl';
+    el.innerHTML = SB('12:30') + '<div class="hd"><button class="back" aria-label="Back">' + BACK + '</button><div><h1>Shop news</h1><p>From your own payments</p></div></div><div class="sl-grid">' +
+      NEWS.map(function (n, i) { return '<button data-n="' + i + '" class="' + (seen[i] ? 'seen' : '') + '" style="background:' + n.bg + '"><small>' + n.k + '</small><span>' + n.h + '</span><em>' + n.when + '</em></button>'; }).join('') + '</div><div class="toast"></div>';
+    screen.firstChild.appendChild(el);
+    el.querySelector('.back').onclick = function () { el.remove(); };
+    el.querySelectorAll('[data-n]').forEach(function (b) { b.onclick = function () { openStory(+b.dataset.n); }; });
   }
   function draw() {
     var s = S[cur], html;
