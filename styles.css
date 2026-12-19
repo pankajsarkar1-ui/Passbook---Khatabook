@@ -1,0 +1,27 @@
+@font-face{font-family:Satoshi;src:url(assets/fonts/Satoshi-Variable.ttf) format('truetype');font-weight:300 900;font-display:swap}
+:root{--ink:#1D1D1F;--grey:#6E6E73;--line:#D2D2D7;--bg:#F5F5F7;--navy:#1E3A6D}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Satoshi,Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:32px;padding:0 clamp(16px,4vw,48px);height:60px;background:rgba(245,245,247,.82);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);border-bottom:1px solid rgba(0,0,0,.06)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand i{width:26px;height:26px;border-radius:8px;background:var(--navy);display:inline-block}
+.top nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.top nav a{display:flex;gap:6px;align-items:baseline;padding:7px 12px;border-radius:999px;color:var(--grey);text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap}
+.top nav a span{font-size:12px;opacity:.7}
+.top nav a:hover,.top nav a.on{color:var(--ink);background:rgba(0,0,0,.05)}
+.top nav a:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+main{max-width:1760px;margin:0 auto;padding:16px clamp(12px,2vw,32px) 120px}
+.chapter{margin-top:clamp(40px,6vw,96px)}
+.chapter:first-child{margin-top:0}
+.chapter-head{display:flex;gap:14px;align-items:baseline;margin:0 auto 24px;padding-left:4px}
+.chapter-head .num{font-size:clamp(16px,1.4vw,20px);font-weight:700;color:var(--grey)}
+.chapter-head h2{margin:0;font-size:clamp(28px,3.4vw,48px);line-height:1.05;letter-spacing:-.03em}
+.chapter-head p{margin:6px 0 0;font-size:clamp(15px,1.3vw,19px);color:var(--grey)}
+.board{margin:0 0 clamp(16px,2vw,28px);background:#fff;border-radius:clamp(12px,1.4vw,22px);overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 40px -24px rgba(0,0,0,.18)}
+.board-inner{transform-origin:0 0}
+.board{margin-left:auto!important;margin-right:auto!important}
+footer{text-align:center;color:var(--grey);font-size:14px;padding:40px 16px 60px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* styles the boards themselves use */
+
