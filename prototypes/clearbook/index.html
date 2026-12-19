@@ -38,6 +38,7 @@ body.embed{background:transparent}
 .body{flex:1;overflow-y:auto;padding:12px 12px 24px;scrollbar-width:none}
 .body::-webkit-scrollbar{display:none}
 .card{background:#fff;border-radius:16px;padding:16px 12px;margin-bottom:12px}
+.photo{display:block;width:100%;height:140px;object-fit:cover;border-radius:12px;margin-bottom:14px}
 .q{font-size:26px;line-height:1.2;font-weight:700;margin:0}
 .sub{font-size:14px;color:var(--mut);margin:6px 0 0}
 .amt{display:flex;align-items:center;gap:8px;margin-top:14px;border-bottom:2px solid var(--navy);padding-bottom:6px}
@@ -151,7 +152,7 @@ body.embed .wrap{padding:0}
     return '<div class="app">' + SB('9:45') +
       '<div class="hd"><button class="back" data-go="today" aria-label="Back">' + BACK + '</button><div><h1>Close the day</h1><p>Friday, 18 Dec · 9:45 pm</p></div><button class="listen" data-listen>' + SPK + 'Listen</button></div>' +
       '<div class="body">' +
-        '<div class="card"><p class="q">How much cash is in your drawer?</p><p class="sub">Type the amount or say it aloud.</p>' +
+        '<div class="card"><img class="photo" src="' + IMG + 'cash_drawer.jpg" alt="Hands counting notes in an open cash drawer"><p class="q">How much cash is in your drawer?</p><p class="sub">Type the amount or say it aloud.</p>' +
           '<div class="amt"><span>₹</span><input id="cashIn" inputmode="numeric" autocomplete="off" aria-label="Cash in the drawer, in rupees" placeholder="0" value="' + esc(st.cash) + '"><button class="speak" data-speak>' + MIC + 'Speak</button></div></div>' +
         '<div class="card"><div class="row" style="padding:0"><span class="t" style="margin:0">Total money in today</span><span class="big" data-total>' + fmt(s.total) + '</span></div>' +
           '<div class="delta" data-delta style="color:' + (d >= 0 ? 'var(--in)' : 'var(--warn)') + '">' + fmt(Math.abs(d)) + (d >= 0 ? ' above' : ' below') + ' your usual Friday</div><div class="hr"></div>' +
